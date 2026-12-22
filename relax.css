@@ -1,0 +1,40 @@
+body:has(.hero) header{position:absolute;inset:0 0 auto;color:#fffaf0;border-bottom:1px solid #fff3}
+body:has(.hero) header .btn{background:#f8f5ed;color:#203b32}
+nav,.end{gap:1.55vw}
+.hero{height:100vh;height:100dvh;min-height:720px;padding:82px var(--edge) 62px}
+.hero:after{background:linear-gradient(180deg,#0d1814cc,transparent 30%,transparent 66%,#101b15b8),linear-gradient(90deg,#0c1e19df,#11201a85 37%,#1814090d 75%)}
+.hero h1{font-size:min(6.6vw,11vh);line-height:1.01;margin-bottom:24px}
+.rating{display:inline-flex;align-items:center;gap:8px;font-size:14px;margin-bottom:27px}
+.rating span{color:#f4d39b;font-size:18px}
+#about{padding-bottom:0}
+#about img{object-position:center 42%}
+.galleryTitle,.photoNav{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.galleryTitle h2{margin:18px 0 0}
+.galleryTitle{margin-bottom:36px}
+.mosaic{display:grid;grid-template-columns:1.65fr 1fr 1fr;grid-template-rows:18vw 22vw;gap:1.25vw}
+.mosaic button{position:relative;overflow:hidden}
+.mosaic button:first-child{grid-row:span 2}
+.mosaic button:last-child{grid-column:span 2}
+.mosaic img{height:100%;transition:transform 1.2s}
+.mosaic button:hover{opacity:1}
+.mosaic button:hover img{transform:scale(1.045)}
+.mosaic span{position:absolute;bottom:15px;right:15px;border-radius:50%;background:#17251c88;color:white;width:38px;line-height:38px;font-size:24px}
+#viewer{width:100%;height:100%;max-width:none;max-height:none;background:#0d1916f7;color:#fffaf0;padding:52px 4vw 10px}
+#viewer img{height:calc(100dvh - 163px);object-fit:contain}
+#viewer button{height:46px;width:46px;font:30px Arial;flex-shrink:0}
+.photoNav{max-width:760px;margin:12px auto;text-align:center}
+.photoNav small{color:#e4cda9}
+select,.filters select,dialog select{appearance:none;-webkit-appearance:none;display:block;min-width:0;max-width:100%;padding:0 42px 0 14px;line-height:normal;text-overflow:ellipsis;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23203b32' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 14px center/16px 16px no-repeat}
+.filters select{width:185px;flex:none}
+dialog select{width:100%}
+@media(max-width:900px){nav.open{color:var(--ink);gap:18px}.hero h1{font-size:9vw}.hero{min-height:670px}}
+@media(max-width:680px){
+.hero{min-height:680px;padding:0 var(--edge) 68px}
+.hero:after{background:linear-gradient(#0b1710a6,transparent 20%,#10191280 43%,#0d1d17f2 92%)}
+.heroText{margin-bottom:112px}.hero h1{font-size:min(12.7vw,7.2svh);margin:14px 0}.rating{margin-bottom:18px;font-size:12px}.bottom{bottom:91px}
+body:has(.hero) .dock{background:#0d1d17;box-shadow:none}
+body:has(.hero) .dock button{background:#f0d7ae;color:var(--ink)}
+.galleryTitle{display:block;margin-bottom:22px}.galleryTitle .link{margin-top:12px}.mosaic{grid-template-columns:1fr 1fr;grid-template-rows:60vw 40vw 44vw;gap:10px}.mosaic button:first-child{grid-row:auto;grid-column:span 2}.mosaic span{width:30px;line-height:30px;font-size:20px;bottom:8px;right:8px}
+.filters{display:grid;grid-template-columns:1fr 1fr}.filters label{grid-column:span 2;min-width:0}.filters select{width:100%;padding:0 28px 0 9px;background-position:right 9px center;background-size:14px 14px;font-size:13px}.filters button{justify-self:start;min-height:32px}.filters input{font-size:14px}#count{margin:10px 0 20px}
+}
+@media(prefers-reduced-motion:reduce){.mosaic button:hover img{transform:none}}
