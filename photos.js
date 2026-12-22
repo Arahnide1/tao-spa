@@ -8,10 +8,17 @@ viewer.innerHTML='<button autofocus class="close" aria-label="Закрыть г�
 function showPhoto(n){
 pos=(n+album.length)%album.length
 const id=album[pos],image=viewer.querySelector('img')
-image.src=A[id];image.alt=captions[id]
+if(viewer.open&&!quiet.matches&&image.complete){
+ viewer.querySelector('.previousFrame')?.remove()
+ const old=image.cloneNode();old.className='previousFrame';old.alt='';image.after(old)
+ image.src=A[id]
+ image.decode().catch(()=>{}).then(()=>{if(old.isConnected)old.animate([{opacity:1},{opacity:0}],{duration:540,easing:'ease-in-out',fill:'forwards'}).finished.then(()=>old.remove())})
+}else image.src=A[id]
+image.alt=captions[id]
 viewer.querySelector('.photoNav div').innerHTML='<small>'+String(pos+1).padStart(2,'0')+' / '+album.length+'</small><br>'+captions[id]
 if(!viewer.open)viewer.showModal()
 }
+viewer.onclose=()=>viewer.querySelector('.previousFrame')?.remove()
 viewer.onkeydown=e=>{if(e.key==='ArrowRight')showPhoto(pos+1);if(e.key==='ArrowLeft')showPhoto(pos-1)}
 viewer.ontouchstart=e=>startX=e.touches[0].clientX
 viewer.ontouchend=e=>{let dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>55)showPhoto(pos-Math.sign(dx))}

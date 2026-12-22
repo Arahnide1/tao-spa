@@ -2,7 +2,7 @@ const titles={services:'Услуги',spa:'SPA-программы',gift:'Сер�
 const pathFor=k=>k==='home'?'index.html':titles[k]?k+'.html':k==='team'?'about.html#team':'index.html#'+k
 function connectPages(){
   for(const a of document.querySelectorAll('a[href^="#"]'))a.href=pathFor(a.hash.slice(1))
-  const active=current?(current.cat==='SPA'?'spa':'services'):page==='team'?'about':titles[page]?page:page==='home'?'':'services'
+  const active=current?(current.cat==='SPA'?'spa':'services'):page==='team'?'about':['ritual','reviews'].includes(page)?'':titles[page]?page:page==='home'?'':'services'
   for(const a of document.querySelectorAll('header nav a')){
     if(a.getAttribute('href')===pathFor(active))a.setAttribute('aria-current','page')
     else a.removeAttribute('aria-current')
