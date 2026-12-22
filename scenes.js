@@ -24,6 +24,7 @@ function sceneMarkup(){
 let panel,quotes,cardsInMotion,frames,labels,point,leader,readout,indexScene=0,frameId=0,lastTick=0
 let targetX=0,actualX=0,targetP=0,actualP=0
 function setupScenes(){
+ sizePanels()
  cancelAnimationFrame(frameId);frameId=0;lastTick=0
  panel=$('.ritual');quotes=$('.voices')
  if(!panel)return
@@ -37,10 +38,10 @@ const clamp01=v=>Math.max(0,Math.min(1,v))
 function moveGallery(initial){
  if(!panel)return
  if(quiet.matches){paintScene(indexScene);return}
- const box=stage.getBoundingClientRect(),t=clamp01(-box.top/Math.max(1,box.height-innerHeight))
+ const box=stage.getBoundingClientRect(),t=clamp01((stickyTop(stage)-box.top)/Math.max(1,box.height-stage.firstElementChild.offsetHeight))
  targetX=innerWidth*.8-t*(track.offsetWidth+innerWidth*.6)
  const bounds=panel.getBoundingClientRect()
- targetP=clamp01((68-bounds.top)/Math.max(1,bounds.height-panel.firstElementChild.offsetHeight))*2
+ targetP=clamp01((stickyTop(panel)-bounds.top)/Math.max(1,bounds.height-panel.firstElementChild.offsetHeight))*2
  if(initial===true){actualX=targetX;actualP=targetP}
  const q=quotes.getBoundingClientRect(),progress=clamp01((innerHeight-q.top)/(innerHeight+q.height))
  if(q.top<innerHeight&&q.bottom>0)cardsInMotion.forEach((card,i)=>card.style.transform='translateY('+((.5-progress)*[140,230,110,180,210,120][i])+'px)')
@@ -75,7 +76,7 @@ function paintScene(p){
 function jumpScene(step){
  const n=(indexScene+step+3)%3
  if(quiet.matches){paintScene(n);return}
- window.scrollTo({top:scrollY+panel.getBoundingClientRect().top-68+n*(panel.offsetHeight-panel.firstElementChild.offsetHeight)/2,behavior:'smooth'})
+ window.scrollTo({top:scrollY+panel.getBoundingClientRect().top-stickyTop(panel)+n*(panel.offsetHeight-panel.firstElementChild.offsetHeight)/2,behavior:'smooth'})
 }
 function footerMarkup(){
  const paths=['M12 2a10 10 0 1 0 .1 0M12 6v6l4 2','M2 5h20v14H2zM2 5l10 8L22 5','M12 22S4 14 4 9a8 8 0 1 1 16 0q0 5-8 13M12 6a3 3 0 1 0 .1 0','M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4q-1 3-7 0Q4 16 3 6Z']
@@ -84,4 +85,31 @@ function footerMarkup(){
  ${['Ежедневно с 11:00 до 23:00','<a href="mailto:info@tao-spa.ru">info@tao-spa.ru</a>','<a href="https://yandex.ru/maps/org/55190633248/" target="_blank" rel="noopener">Москва, Можайский Вал, 1 · м. Киевская ↗</a>',phone].map((s,i)=>'<div>'+icon(paths[i])+s+'</div>').join('')}
  </div><div class="reserve"><h3>Записаться<br>на сеанс</h3><p>Выберите процедуру и удобное время. Это демоверсия. Для подтверждения визита позвоните в салон.</p>${btn('Выбрать время',0)}</div></div>
  <div class="legal"><span>© 2026 Тао Спа · Демоверсия</span><a href="services.html">Услуги</a><a href="spa.html">SPA</a><a href="gift.html">Сертификаты</a><a href="about.html">О салоне</a><a href="gallery.html">Галерея</a><a href="contacts.html">Контакты</a><a href="https://tao-spa.ru/privacy">Политика обработки данных ↗</a><a href="https://tao-spa.ru/consent">Согласие ↗</a></div>`
+}
+
+function stickyTop(el){return parseFloat(getComputedStyle(el.firstElementChild).top)||0}
+const compactPanels=matchMedia('(max-width:900px)')
+compactPanels.addEventListener('change',sizePanels)
+function sizePanels(){
+ for(const [root,selector,count] of [['.menus','.sheet',1],['.voices','blockquote',2]]){
+  const el=document.querySelector(root)
+  if(!el)continue
+  const items=[...el.querySelectorAll(selector)],total=Math.ceil(items.length/count)
+  el.querySelector('.pager')?.remove()
+  items.forEach(item=>item.hidden=false)
+  if(!compactPanels.matches||total<2)continue
+  const pager=document.createElement('div')
+  pager.className='pager'
+  pager.innerHTML='<button aria-label="Назад">←</button><span aria-live="polite"></span><button aria-label="Вперёд">→</button>'
+  el.append(pager)
+  let pos=0
+  function show(n){
+   pos=(n+total)%total
+   items.forEach((v,i)=>v.hidden=Math.floor(i/count)!==pos)
+   pager.children[1].textContent=(pos+1)+' / '+total
+  }
+  pager.firstElementChild.onclick=()=>show(pos-1)
+  pager.lastElementChild.onclick=()=>show(pos+1)
+  show(0)
+ }
 }
